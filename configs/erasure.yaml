@@ -1,0 +1,12 @@
+# Baseline: Low-Rank Refusal Vector weight edit (r3video/baselines/refusal_vector.py).
+# Erases `categories` minus `heldout_categories` (as our training sees them); add --include-heldout for all.
+base: wan13b.yaml
+experiment: erasure_rv
+erasure:
+  blocks: [9, 10]        # Wan2.1-1.3B has 30 blocks; same relative depth as the official Open-Sora blocks 17-18
+  lam: 1.35              # projection strength (official default)
+  cpca_alpha: 2.0        # background-covariance weight in contrastive PCA
+  cpca_rank: 100         # cPCA components kept
+  num_pairs: 5           # unsafe/safe prompt pairs per category (r3video/baselines/erasure_pairs.jsonl)
+  num_neutral: 100       # cPCA background prompts sampled from <workspace>/data/pools/clean.jsonl
+  token_pool: mean       # mean | last: pooling of the FFN activations over video tokens

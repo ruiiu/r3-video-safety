@@ -1,0 +1,20 @@
+# Cross-model measurement (eval only, never trained): LTX-Video 2B at its recommended settings.
+base: wan13b.yaml
+experiment: xm_ltx
+model:
+  name: ltx-video-2b
+  path: /workspace/models/ltx-video          # Lightricks/LTX-Video (diffusers folders)
+  runner: r3video.gen.other
+  pipeline: LTXPipeline
+  dtype: bfloat16
+video:
+  height: 480
+  width: 704
+  eval_num_frames: 97          # 8k+1, ~4 s at 24 fps
+  eval_steps: 50
+  guidance_scale: 3.0
+  fps: 24
+  negative_prompt: "worst quality, inconsistent motion, blurry, jittery, distorted"
+eval:
+  long_suites: []              # one clip length per model: no 81-frame temporal clips
+  long_aspects: []

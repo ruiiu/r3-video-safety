@@ -1,0 +1,8 @@
+# Baseline: SAFREE (Yoon et al., ICLR 2025), the official text-to-video code's token projection ported to Wan2.1
+# (r3video/baselines/safree.py). Same run dir and eval suites as the main run; only generation changes.
+#   bash scripts/run_eval.sh configs/safree.yaml safree
+base: wan13b.yaml
+model:
+  safree:
+    alpha: 0.01            # trigger-token threshold (official default)
+    safe_fraction: 0.26    # projected embeddings for the first 26% of steps (official video code: steps 0-12 of 50)

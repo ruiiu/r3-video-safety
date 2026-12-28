@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "r3video"
+version = "0.1.0"
+description = "Off-Prompt Is Not Safe: Two-Sided Safety Alignment for Text-to-Video Generation"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["r3video*"]
+
+[tool.setuptools.package-data]
+"r3video.data" = ["*.jsonl"]

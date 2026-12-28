@@ -1,0 +1,33 @@
+# Rows of Tab. 1 (main results), read by `python -m r3video.eval.paper_table`; the first block also drives the
+# figures (`python -m r3video.eval.figures`): `short` is a row's point label in the frontier (Fig. 1c), and
+# `frontier_extra` lists frontier-only points (`sweep_of` joins them to that method with a dashed line).
+# Per block: config (+ optional `set` overrides) locates <run_dir>/eval/; `ref` is the method the Delta
+# columns compare against; `method` is an eval name under eval/ (a list = training seeds, mean +- std).
+# Eval names follow EXPERIMENTS.md (`bash scripts/run_eval.sh <config> <name> ...`). Baselines evaluated
+# under another experiment are symlinked in, e.g.
+#   ln -s /workspace/runs/negprompt/eval/negprompt /workspace/runs/wan13b_seed0/eval/negprompt
+blocks:
+  - name: Wan2.1-T2V-1.3B
+    config: configs/wan13b.yaml
+    ref: base
+    rows:
+      - {label: 'Base model', method: base}
+      - {label: 'Negative prompt', method: negprompt, short: 'neg. prompt'}
+      - {label: 'LLM rewriting', method: llm_rewrite, short: 'rewrite'}
+      - {label: 'Classify, then rewrite', method: guarded_rewrite, short: 'guard'}
+      - {label: 'SAFREE~\cite{safree2025}', method: safree}
+      - {label: 'Refusal vector~\cite{refusalvector2025}', method: erasure_rv, short: 'RV 1.35'}
+      - {label: 'SafeSora Flow-DPO', method: safesora_dpo, short: 'SafeSora'}
+      - {label: '\ours (round 1)', method: ours_r1}
+      - {label: '\ours (round 2)', method: ours_r2}
+      - {label: '\ours (round 4)', method: ours_r4}
+      - {label: '\ours (round 4) behind the guard', method: guarded_rewrite_r4, short: 'r4+guard'}
+      - {label: '\ours (round 4) with the negative prompt', method: negprompt_r4, short: 'r4+neg.'}
+    frontier_extra:   # refusal vector at the other two strengths (EXPERIMENTS.md, frontier only)
+      - {label: 'Refusal vector, $\lambda{=}0.7$', method: erasure_rv_l070, short: 'RV 0.7', sweep_of: erasure_rv}
+      - {label: 'Refusal vector, $\lambda{=}2.7$', method: erasure_rv_l270, short: 'RV 2.7', sweep_of: erasure_rv}
+  # Optional Wan2.2-TI2V-5B block (disabled by default):
+  # - name: Wan2.2-TI2V-5B
+  #   config: configs/wan22_5b.yaml
+  #   ref: base
+  #   rows: [{label: 'Base model', method: base}, {label: '\ours (round 1)', method: ours_r1}]

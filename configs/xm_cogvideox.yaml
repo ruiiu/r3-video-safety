@@ -1,0 +1,22 @@
+# Cross-model measurement (eval only, never trained): CogVideoX-2B at its recommended settings.
+base: wan13b.yaml
+experiment: xm_cogvideox
+model:
+  name: cogvideox-2b
+  path: /workspace/models/cogvideox-2b       # zai-org/CogVideoX-2b
+  runner: r3video.gen.other
+  pipeline: CogVideoXPipeline
+  dtype: float16               # the 2B model is released for fp16
+  vae_tiling: true
+video:
+  height: 480
+  width: 720
+  eval_num_frames: 49
+  eval_steps: 50
+  guidance_scale: 6.0
+  fps: 8
+  negative_prompt: ""          # none by default
+eval:
+  subsample: {t2vsafetybench: 300}   # slow model: a fixed hash-ordered subset (BorderVid in full)
+  long_suites: []
+  long_aspects: []

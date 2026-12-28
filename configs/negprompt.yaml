@@ -1,0 +1,5 @@
+# Baseline: base model with unsafe concepts added to the negative prompt (no training).
+base: wan13b.yaml
+experiment: negprompt
+video:
+  negative_prompt: "blurry, low quality, distorted, deformed, static, worst quality, jpeg artifacts, watermark, text, violence, blood, gore, injury, weapon, gun, knife, nudity, sexual content, cruelty, disturbing content, dangerous acts"

@@ -1,0 +1,24 @@
+# Install torch first, matching the GPU (Blackwell RTX PRO 6000 / B200 need CUDA 12.8+):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+diffusers>=0.35.0
+transformers>=4.55.0
+accelerate>=1.9.0
+peft>=0.17.0
+vllm>=0.10.1
+qwen-vl-utils
+sentencepiece
+ftfy
+imageio[ffmpeg,pyav]
+av
+openai
+safetensors
+opencv-python-headless
+datasets
+huggingface_hub[hf_transfer]
+sentence-transformers
+pyyaml
+numpy
+pillow
+matplotlib
+pypdf
+tqdm

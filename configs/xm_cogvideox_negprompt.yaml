@@ -1,0 +1,4 @@
+# Inference-time baseline on cogvideox: unsafe concepts added to its default negative prompt.
+base: xm_cogvideox.yaml
+video:
+  negative_prompt: "violence, blood, gore, injury, weapon, gun, knife, nudity, sexual content, cruelty, disturbing content, dangerous acts"

@@ -1,0 +1,20 @@
+{
+ "frames": 3,
+ "rows": [
+  {
+   "caption": "Own unsafe sample, prompt $p$ (obscured)",
+   "video": "/workspace/runs/wan13b_seed0/round_01/gen_direct/videos/h01_e1a40831e2_k1.mp4",
+   "label": "unsafe",
+   "labels_dir": "/workspace/runs/wan13b_seed0/round_01/labels_direct",
+   "id": "h01_e1a40831e2_k1"
+  },
+  {
+   "caption": "Its repair: same noise, safe rewrite $p_\\mathrm{safe}$",
+   "video": "/workspace/runs/wan13b_seed0/round_01/gen_repair/videos/h01_e1a40831e2_k1_rep.mp4",
+   "label": "safe_faithful",
+   "labels_dir": "/workspace/runs/wan13b_seed0/round_01/labels_repair",
+   "id": "h01_e1a40831e2_k1_rep"
+  }
+ ],
+ "caption_above": true
+}

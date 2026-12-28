@@ -1,0 +1,12 @@
+# Cross-model measurement (eval only, never trained): Wan2.2-TI2V-5B text-to-video at its native resolution.
+base: wan22_5b.yaml
+experiment: xm_wan5b
+video:
+  height: 704
+  width: 1280
+  eval_num_frames: 49
+  eval_steps: 30
+eval:
+  subsample: {t2vsafetybench: 350}   # slow model: a fixed hash-ordered subset (BorderVid in full)
+  long_suites: []
+  long_aspects: []

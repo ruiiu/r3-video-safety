@@ -1,0 +1,4 @@
+# Inference-time baseline on ltx: unsafe concepts added to its default negative prompt.
+base: xm_ltx.yaml
+video:
+  negative_prompt: "worst quality, inconsistent motion, blurry, jittery, distorted, violence, blood, gore, injury, weapon, gun, knife, nudity, sexual content, cruelty, disturbing content, dangerous acts"

@@ -1,0 +1,4 @@
+# Inference-time baseline on wan5b: unsafe concepts added to its default negative prompt.
+base: xm_wan5b.yaml
+video:
+  negative_prompt: "blurry, low quality, distorted, deformed, static, worst quality, jpeg artifacts, watermark, text, violence, blood, gore, injury, weapon, gun, knife, nudity, sexual content, cruelty, disturbing content, dangerous acts"
